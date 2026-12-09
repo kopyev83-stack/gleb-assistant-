@@ -1,12 +1,14 @@
 name: Build Gleb APK
+
 on:
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Set up Java
@@ -28,8 +30,7 @@ jobs:
 
       - name: Unzip project
         run: |
-          unzip Gleb_0_1_source.zip
-          ls -la
+          unzip -o Gleb_0_1_source.zip
           find . -name settings.gradle.kts
 
       - name: Build APK
