@@ -33,6 +33,10 @@ jobs:
           unzip -o Gleb_0_1_source.zip
           find . -name settings.gradle.kts
 
+      - name: Fix Java version
+        run: |
+          sed -i 's/VERSION_1_8/VERSION_17/g' Gleb_0_1/app/build.gradle.kts
+
       - name: Build APK
         run: |
           cd Gleb_0_1
