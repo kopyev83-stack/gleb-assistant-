@@ -68,7 +68,8 @@ jobs:
           cat Gleb_0_1/app/src/main/AndroidManifest.xml
 
           echo "===== APK SIZE ====="
-          ls -lh Gleb_0_1/app/build/outputs/apk/debug/app-debug.apk
+          ls -lh Gleb_0_1/app/build/outputs/apk/debug/app-debug.apk          echo "===== APK ARCHITECTURE ====="
+          $ANDROID_HOME/build-tools/35.0.0/aapt dump badging Gleb_0_1/app/build/outputs/apk/debug/app-debug.apk | grep native-code || true
 
           echo "===== APK DETAILS ====="
           $ANDROID_HOME/build-tools/35.0.0/aapt dump badging Gleb_0_1/app/build/outputs/apk/debug/app-debug.apk || true          echo "===== APK SIGNATURE ====="
