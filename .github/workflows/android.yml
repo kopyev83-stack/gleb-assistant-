@@ -33,9 +33,30 @@ jobs:
           unzip -o Gleb_0_1_source.zip
           find . -name settings.gradle.kts
 
-      - name: Fix Java version
+      
+      - name: Fix Java and Kotlin versions
         run: |
-          sed -i 's/VERSION_1_8/VERSION_17/g' Gleb_0_1/app/build.gradle.kts
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("Gleb_0_1/app/build.gradle.kts")
+          s = p.read_text()
+
+          settings = """
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+          """
+
+          s = s.replace("android {", "android {\n" + settings, 1)
+          p.write_text(s)
+          print("Java and Kotlin targets set to 17")
+          PY
 
       - name: Build APK
         run: |
