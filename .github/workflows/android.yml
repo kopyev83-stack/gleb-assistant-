@@ -31,15 +31,15 @@ jobs:
       - name: Unzip project
         run: |
           unzip -o Gleb_0_1_source.zip
-          find . -name settings.gradle.kts
+          test -f settings.gradle.kts
+          test -f app/build.gradle.kts
 
-      
       - name: Fix Java and Kotlin versions
         run: |
           python3 - <<'PY'
           from pathlib import Path
 
-          p = Path("Gleb_0_1/app/build.gradle.kts")
+          p = Path("app/build.gradle.kts")
           s = p.read_text()
 
           settings = """
@@ -53,18 +53,18 @@ jobs:
               }
           """
 
-          s = s.replace("android {", "android {\n" + settings, 1)
+          if "compileOptions" not in s:
+              s = s.replace("android {", "android {\n" + settings, 1)
+
           p.write_text(s)
           print("Java and Kotlin targets set to 17")
           PY
 
       - name: Build APK
-        run: |
-          cd Gleb_0_1
-          gradle assembleDebug
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Gleb-debug-APK
-          path: Gleb_0_1/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
